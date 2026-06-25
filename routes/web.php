@@ -9,6 +9,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CategoryProductController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\DashboardController;
 
 
 // 1. BASIC ROUTES
@@ -75,5 +76,13 @@ Route::fallback(function () {
     return response()->view('errors.404', [], 404);
 });
 
+Route::prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/dashboard', [AdminController::class, 'index'])
+            ->name('dashboard');
+        Route::get('/users', fn () => 'Admin Users')
+            ->name('users');
+    });
 
-
+Route::get('/dashboard', [DashboardController::class, 'dashboard']);
